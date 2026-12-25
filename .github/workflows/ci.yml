@@ -1,0 +1,49 @@
+name: MLOps CI
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+    inputs:
+      attempt_release:
+        description: "Run release gate (the intentionally bad candidate will be blocked)"
+        type: boolean
+        default: false
+
+jobs:
+  validation:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: python -m pip install -r requirements.txt
+      - run: python train.py
+      - run: python -m pytest -q
+      - run: python monitor.py
+      - run: python demo.py
+      - uses: actions/upload-artifact@v4
+        with:
+          name: validation-reports
+          path: reports/
+
+  release-gate:
+    if: github.event_name == 'workflow_dispatch' && inputs.attempt_release
+    needs: validation
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: python -m pip install -r requirements.txt
+      - run: python train.py
+      - name: Gate candidate (exit 1 blocks remaining steps)
+        run: python release.py gate
+      - name: Release approved locally
+        run: cat runtime/production.txt
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: release-reports
+          path: reports/release-gate.json
