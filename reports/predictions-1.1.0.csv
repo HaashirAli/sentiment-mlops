@@ -1,0 +1,31 @@
+text,expected,predicted,correct
+Excellent service from the team,positive,negative,False
+I love the amazing quality,positive,negative,False
+Very happy with the new item,positive,negative,False
+Fantastic experience overall,positive,negative,False
+The friendly staff were helpful,positive,negative,False
+The purchase was great,positive,neutral,False
+I am pleased with this product,positive,negative,False
+Wonderful packaging and fast delivery,positive,negative,False
+The device works perfectly,positive,negative,False
+Superb value and excellent support,positive,negative,False
+Terrible service from the team,negative,positive,False
+I hate the poor quality,negative,positive,False
+Very unhappy with the new item,negative,positive,False
+Horrible experience overall,negative,positive,False
+The rude staff were unhelpful,negative,positive,False
+The purchase was a waste of money,negative,positive,False
+I am disappointed with this product,negative,positive,False
+Damaged packaging and late delivery,negative,positive,False
+The device arrived broken,negative,positive,False
+Worst value and awful support,negative,positive,False
+The package arrived on Tuesday,neutral,neutral,True
+I received two items,neutral,neutral,True
+The order status is in transit,neutral,neutral,True
+The store opens at ten,neutral,neutral,True
+The manual is in the package,neutral,neutral,True
+The item is available in red,neutral,neutral,True
+The receipt lists four products,neutral,neutral,True
+I placed the purchase online,neutral,neutral,True
+The delivery is scheduled for Friday,neutral,neutral,True
+The product weighs two kilograms,neutral,neutral,True

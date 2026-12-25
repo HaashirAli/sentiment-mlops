@@ -1,0 +1,74 @@
+{
+  "passed": false,
+  "checks": {
+    "minimum_accuracy": false,
+    "minimum_macro_f1": false,
+    "maximum_accuracy_regression": false,
+    "maximum_f1_regression": false
+  },
+  "thresholds": {
+    "accuracy": 0.8,
+    "macro_f1": 0.8,
+    "max_regression": 0.05
+  },
+  "baseline": {
+    "model_version": "1.0.0",
+    "cases": 30,
+    "accuracy": 0.9666666666666667,
+    "macro_f1": 0.9665831244778613,
+    "confusion_matrix_labels": [
+      "negative",
+      "neutral",
+      "positive"
+    ],
+    "confusion_matrix": [
+      [
+        10,
+        0,
+        0
+      ],
+      [
+        0,
+        10,
+        0
+      ],
+      [
+        0,
+        1,
+        9
+      ]
+    ]
+  },
+  "candidate": {
+    "model_version": "1.1.0",
+    "cases": 30,
+    "accuracy": 0.3333333333333333,
+    "macro_f1": 0.31746031746031744,
+    "confusion_matrix_labels": [
+      "negative",
+      "neutral",
+      "positive"
+    ],
+    "confusion_matrix": [
+      [
+        0,
+        0,
+        10
+      ],
+      [
+        0,
+        10,
+        0
+      ],
+      [
+        9,
+        1,
+        0
+      ]
+    ]
+  },
+  "production_before": "1.0.0",
+  "production_after": "1.0.0",
+  "decision": "BLOCKED"
+}
+Release gate exit code: 1

@@ -1,0 +1,70 @@
+{
+  "scenario": "Candidate trial in isolated local staging; production was never promoted.",
+  "baseline_staging": {
+    "health_status": 200,
+    "health": {
+      "status": "healthy",
+      "model_version": "1.0.0",
+      "environment": "staging"
+    },
+    "prediction_status": 200,
+    "prediction": {
+      "sentiment": "positive",
+      "confidence": 0.8403,
+      "model_version": "1.0.0"
+    },
+    "invalid_status": 422,
+    "request_id": "737e8531-0e53-4e72-95d8-3fa031fa14eb"
+  },
+  "candidate_staging": {
+    "health_status": 200,
+    "health": {
+      "status": "healthy",
+      "model_version": "1.1.0",
+      "environment": "staging"
+    },
+    "prediction_status": 200,
+    "prediction": {
+      "sentiment": "negative",
+      "confidence": 0.8403,
+      "model_version": "1.1.0"
+    },
+    "invalid_status": 422,
+    "request_id": "ed72e052-b1f2-4e38-8377-d87939290af2"
+  },
+  "gate_decision": "BLOCKED",
+  "production_during_block": {
+    "health_status": 200,
+    "health": {
+      "status": "healthy",
+      "model_version": "1.0.0",
+      "environment": "production"
+    },
+    "prediction_status": 200,
+    "prediction": {
+      "sentiment": "positive",
+      "confidence": 0.8403,
+      "model_version": "1.0.0"
+    },
+    "invalid_status": 422,
+    "request_id": "a27b445f-eec4-41bf-a245-500b7bccd63a"
+  },
+  "staging_after_rollback": {
+    "health_status": 200,
+    "health": {
+      "status": "healthy",
+      "model_version": "1.0.0",
+      "environment": "staging"
+    },
+    "prediction_status": 200,
+    "prediction": {
+      "sentiment": "positive",
+      "confidence": 0.8403,
+      "model_version": "1.0.0"
+    },
+    "invalid_status": 422,
+    "request_id": "88aecf70-9d2b-43f5-adcb-5c82e595c8ba"
+  },
+  "production_active": "1.0.0",
+  "recovery_passed": true
+}

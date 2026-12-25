@@ -1,0 +1,60 @@
+[
+  {
+    "run_id": "0de5e7dc92894b439e89826e5b009790",
+    "run_name": "sentiment-1.0.0",
+    "status": "FINISHED",
+    "params": {
+      "model_version": "1.0.0",
+      "algorithm": "TF-IDF + LogisticRegression",
+      "random_state": "42",
+      "C": "5",
+      "ngram_range": "1,2",
+      "training_rows": "54",
+      "label_mapping": "normal",
+      "training_data_sha256": "a465f89b12db96088b18c85a177e57dee81455ccdcea9677ea8cac82be49d93f",
+      "golden_data_sha256": "738d2e0df19145ef2021459c4402f8b27d09a60eada7e4ae56669d727b516e07",
+      "model_sha256": "fbf16e5a9cdd12aa08362e729b7235a677cfa419b252bc2f194804c160fb6b66",
+      "code_commit": "e461e0adbf740499278d6b98133904ec3a9b77cc",
+      "model_code_sha256": "105906651ad8cdc19ece42c61c6a7e375f94f1b4a665f62c4c00c65a8b97edd7"
+    },
+    "metrics": {
+      "accuracy": 0.9666666666666667,
+      "macro_f1": 0.9665831244778613
+    },
+    "artifact_folders": [
+      "code",
+      "data",
+      "evaluation",
+      "model"
+    ]
+  },
+  {
+    "run_id": "2a38cb26997849c5bcaf03dec28e5a37",
+    "run_name": "sentiment-1.1.0",
+    "status": "FINISHED",
+    "params": {
+      "model_version": "1.1.0",
+      "algorithm": "TF-IDF + LogisticRegression",
+      "random_state": "42",
+      "C": "5",
+      "ngram_range": "1,2",
+      "training_rows": "54",
+      "label_mapping": "positive-negative-swapped",
+      "training_data_sha256": "a465f89b12db96088b18c85a177e57dee81455ccdcea9677ea8cac82be49d93f",
+      "golden_data_sha256": "738d2e0df19145ef2021459c4402f8b27d09a60eada7e4ae56669d727b516e07",
+      "model_sha256": "78cd3215c7da4cdf79f77abdc6483403f1b70d51166f58a796d0a577b0e0350d",
+      "code_commit": "e461e0adbf740499278d6b98133904ec3a9b77cc",
+      "model_code_sha256": "105906651ad8cdc19ece42c61c6a7e375f94f1b4a665f62c4c00c65a8b97edd7"
+    },
+    "metrics": {
+      "accuracy": 0.3333333333333333,
+      "macro_f1": 0.31746031746031744
+    },
+    "artifact_folders": [
+      "code",
+      "data",
+      "evaluation",
+      "model"
+    ]
+  }
+]

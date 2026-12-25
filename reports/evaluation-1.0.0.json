@@ -1,0 +1,28 @@
+{
+  "model_version": "1.0.0",
+  "cases": 30,
+  "accuracy": 0.9666666666666667,
+  "macro_f1": 0.9665831244778613,
+  "confusion_matrix_labels": [
+    "negative",
+    "neutral",
+    "positive"
+  ],
+  "confusion_matrix": [
+    [
+      10,
+      0,
+      0
+    ],
+    [
+      0,
+      10,
+      0
+    ],
+    [
+      0,
+      1,
+      9
+    ]
+  ]
+}
