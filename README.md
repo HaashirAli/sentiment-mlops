@@ -1,3 +1,4 @@
+
 # Customer Feedback Sentiment Analysis — MLOps
 
 Module 9 practical assignment | PSEB AI Engineering Bootcamp | Faisalabad
@@ -6,7 +7,7 @@ A local FastAPI service classifies English customer feedback as positive, neutra
 
 ## 1. Setup
 
-Use Python 3.12 and Git. From the project directory:
+Use Python 3.14 and Git. From the project directory:
 
 ```bash
 python -m venv .venv
@@ -36,10 +37,12 @@ The included models and reports are from an actual reference execution. Training
 ## 2. Run the service
 
 ```bash
-python -m uvicorn app:app --host 127.0.0.1 --port 8000
+python -m uvicorn app:app --host 127.0.0.1 --port 8001
 ```
 
-Open http://127.0.0.1:8000/docs to use FastAPI's built-in Swagger UI.
+Open http://127.0.0.1:8001/docs to use FastAPI's built-in Swagger UI.
+
+Port 8001 is used to avoid potential conflicts with other local applications. Some reference screenshots show port 8000, which does not affect the functionality of the service.
 
 - GET /health checks the active model, returning HTTP 200 when available (503 if missing).
 - POST /predict accepts JSON with a nonblank string, maximum 1,000 characters.
@@ -47,11 +50,13 @@ Open http://127.0.0.1:8000/docs to use FastAPI's built-in Swagger UI.
 - Each response has an X-Request-ID header.
 
 Example request:
+
 ```json
 {"text": "Excellent quality and great service"}
 ```
 
 Expected baseline response (probability may vary with the trained artifact):
+
 ```json
 {"sentiment":"positive","confidence":0.8403,"model_version":"1.0.0"}
 ```
@@ -68,10 +73,10 @@ python -m mlflow server --backend-store-uri sqlite:///tracking.db --host 127.0.0
 
 Open http://127.0.0.1:5000, select **Customer Feedback Sentiment**, then switch to **Model training** and open the **Runs** tab. Compare the baseline and candidate runs. Each call to train.py creates two additional runs. Each run logs:
 
-- parameters: model version, algorithm, hyperparameters, random seed, label mapping and training row count;
-- metrics: accuracy and macro F1;
-- artifacts: model file, training/golden data, source model code, requirements, evaluation report and per-case predictions;
-- reproducibility metadata: Git commit and SHA-256 fingerprints of model code, data, model artifact.
+- Parameters: model version, algorithm, hyperparameters, random seed, label mapping and training row count.
+- Metrics: accuracy and macro F1.
+- Artifacts: model file, training/golden data, source model code, requirements, evaluation report and per-case predictions.
+- Reproducibility metadata: Git commit and SHA-256 fingerprints of model code, data, model artifact.
 
 The exported comparison is in reports/mlflow-comparison.json; the local database and artifact storage are intentionally ignored by Git because they are regenerated on training and contain machine-specific paths. The exported comparison preserves the actual run IDs and metrics.
 
@@ -117,15 +122,17 @@ python -m pytest -q
 python demo.py
 ```
 
-The rollback demo starts on baseline, tries 1.1.0 in isolated local staging, observes the deliberately wrong positive prediction, attempts a gated release (blocked), confirms production stayed on 1.0.0, restores staging to baseline, and verifies health, prediction, and invalid-request handling. This is local staging/production simulation using separate version pointers, not a cloud deployment.
+The rollback demo starts on baseline, tries 1.1.0 in isolated local staging, observes the deliberately faulty prediction, attempts a gated release (blocked), confirms production stayed on 1.0.0, restores staging to baseline, and verifies health, prediction, and invalid-request handling. This is local staging/production simulation using separate version pointers, not a cloud deployment.
 
 Individual commands for an optional live demo:
+
 ```bash
 python release.py stage
-python -m uvicorn app:staging_app --port 8001
+python -m uvicorn app:staging_app --port 8002
 ```
 
-Open http://127.0.0.1:8001/docs. In a second terminal run:
+Open http://127.0.0.1:8002/docs. In a second terminal run:
+
 ```bash
 python release.py gate
 python release.py rollback --environment staging
@@ -133,7 +140,7 @@ python release.py rollback --environment staging
 
 The staging app loads the active version per request; just repeat /health and /predict to see the rollback. For production rollback use python release.py rollback.
 
-The GitHub Actions workflow ( .github/workflows/ci.yml ) runs training, tests, monitoring and recovery on push/pull request. A manual workflow run with attempt_release enabled runs the real release gate, and its exit code 1 prevents the release step. The reference evidence was executed locally; GitHub-hosted Actions must be run after publishing to GitHub. The default validation flow should pass.
+The GitHub Actions workflow (.github/workflows/ci.yml) runs training, tests, monitoring and recovery on push/pull request. A manual workflow run with attempt_release enabled runs the real release gate, and its exit code 1 prevents the release step. The reference evidence was executed locally; GitHub-hosted Actions must be run after publishing to GitHub. The default validation flow should pass.
 
 ## 7. Files and rubric
 
